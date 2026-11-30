@@ -181,6 +181,7 @@ class WCCC_Admin {
                 'Formazione',
                 'Quotidiani e periodici',
                 'Musei, monumenti e parchi naturali ed aree archeologiche',
+                'Strumenti musicali',
                 'Cinema',
                 'Musica registrata',
                 'Teatro e danza',
