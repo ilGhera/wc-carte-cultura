@@ -1,7 +1,7 @@
 === WC Carte Cultura ===
 Contributors: ghera74
 Tags: WooCommerce, payment gateway, Carte Cultura, Carta Docente, 18app
-Stable tag: 1.1.10
+Stable tag: 1.2.0
 Requires at least: 4.0
 Tested up to: 7.1
 License: GPLv3
@@ -74,6 +74,11 @@ This plugin sends data to an external service, like the categories and the price
 5. Metodo di pagamento in pagina di checkout
 
 == Changelog ==
+
+= 1.2.0 =
+Data di rilascio: 3 Dicembre, 2026
+
+    * Miglioramento: ambito Strumenti musicali per Carta Cultura Giovani e Carta del Merito
 
 = 1.1.10 =
 Data di rilascio: 26 Novembre, 2026
