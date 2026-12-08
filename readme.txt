@@ -78,77 +78,77 @@ This plugin sends data to an external service, like the categories and the price
 = 1.2.0 =
 Data di rilascio: 3 Dicembre, 2026
 
-    * Miglioramento: ambito Strumenti musicali per Carta Cultura Giovani e Carta del Merito
+* Miglioramento: ambito Strumenti musicali per Carta Cultura Giovani e Carta del Merito
 
 = 1.1.10 =
 Data di rilascio: 26 Novembre, 2026
 
-    * Compatibilità: WooCommerce 11.3.1
+* Compatibilità: WooCommerce 11.3.1
 
 = 1.1.9 =
 Data di rilascio: 19 Novembre, 2026
 
-    * Correzione bug: barra laterale delle impostazioni ripristinata
-    * Correzione bug: link al premium nella lingua dell'utente, con tracciamento
+* Correzione bug: barra laterale delle impostazioni ripristinata
+* Correzione bug: link al premium nella lingua dell'utente, con tracciamento
 
 = 1.1.8 =
 Data di rilascio: 12 Novembre, 2026
 
-    * Compatibilità: WooCommerce 11.3.0
+* Compatibilità: WooCommerce 11.3.0
 
 = 1.1.7 =
 Data di rilascio: 5 Novembre, 2026
 
-    * Compatibilità: WooCommerce 11.2.2
+* Compatibilità: WooCommerce 11.2.2
 
 = 1.1.6 =
 Data di rilascio: 15 Ottobre, 2026
 
-    * Compatibilità: WooCommerce 11.2.1
-    * Correzione bug: niente fatal se manca l'estensione PHP SOAP
+* Compatibilità: WooCommerce 11.2.1
+* Correzione bug: niente fatal se manca l'estensione PHP SOAP
 
 = 1.1.5 =
 Data di rilascio: 8 Ottobre, 2026
 
-    * Compatibilità: WooCommerce 11.2.0
+* Compatibilità: WooCommerce 11.2.0
 
 = 1.1.4 =
 Data di rilascio: 24 Settembre, 2026
 
-    * Compatibilità: WooCommerce 11.1.2
+* Compatibilità: WooCommerce 11.1.2
 
 = 1.1.3 =
 Data di rilascio: 10 Settembre, 2026
 
-    * Compatibilità: WooCommerce 11.1.0
+* Compatibilità: WooCommerce 11.1.0
 
 = 1.1.2 =
 Data di rilascio: 20 Agosto, 2026
 
-    * Compatibilità: WordPress 7.1
+* Compatibilità: WordPress 7.1
 
 = 1.1.1 =
 Data di rilascio: 14 Agosto, 2026
 
-    * Correzione bug: aggiunge organisation.uri a CC
-    * Correzione bug: aggiungi organisation field al publiccode.yml (CC)
+* Correzione bug: aggiunge organisation.uri a CC
+* Correzione bug: aggiungi organisation field al publiccode.yml (CC)
 
 = 1.1.0 =
 Data di rilascio: 4 Febbraio, 2026
 
-    * Implementazione: Mostra data di scadenza del certificato .pem
-    * Implementazione: Gestione password solo per certificati con chiave privata cifrata
-    * Miglioramento: Utilizzo WP_Filesystem API per upload certificato
-    * Update: Supporto WP 6.8
+* Implementazione: Mostra data di scadenza del certificato .pem
+* Implementazione: Gestione password solo per certificati con chiave privata cifrata
+* Miglioramento: Utilizzo WP_Filesystem API per upload certificato
+* Update: Supporto WP 6.8
 
 = 1.0.0 =
 Data di rilascio: 12 Giugno, 2025
 
-    * Update: Supporto WP 6.8
-    * Update: Supporto WC 9.5
-    * Implementazione: WordPress Coding standards
+* Update: Supporto WP 6.8
+* Update: Supporto WC 9.5
+* Implementazione: WordPress Coding standards
 
 = 0.9.0 =
 Data di rilascio: 1 Febbraio, 2024
 
-    * Prima release.
+* Prima release.
