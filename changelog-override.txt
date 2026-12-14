@@ -1,0 +1,1 @@
+734062f	fix: i buoni Strumenti musicali vengono accettati, il controllo delle categorie considera anche il bene indicato dal buono
