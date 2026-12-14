@@ -111,9 +111,7 @@ class WCCC_Gateway extends WC_Payment_Gateway {
 
 		if ( $wccc_categories ) {
 
-			$purchasable      = str_replace( '(', '', $purchasable );
-			$purchasable      = str_replace( ')', '', $purchasable );
-			$bene             = strtolower( str_replace( ' ', '-', $purchasable ) );
+			$bene             = sanitize_title( $purchasable );
 			$output           = array();
 			$count_categories = count( $wccc_categories );
 
@@ -133,17 +131,47 @@ class WCCC_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
+	 * Categorie abbinate al buono: prima per ambito, solo se non c'è alcun abbinamento per bene
+	 * (es. ambito MUSICA, bene Strumenti musicali).
+	 *
+	 * @param string $ambito     l'ambito restituito dal Ministero.
+	 * @param string $bene       il bene restituito dal Ministero (opzionale).
+	 * @param array  $categories gli abbinamenti di categoria salvati nel db.
+	 *
+	 * @return array|null
+	 */
+	public static function get_voucher_cats( $ambito, $bene = '', $categories = null ) {
+
+		$cats = self::get_purchasable_cats( $ambito, $categories );
+
+		if ( empty( $cats ) && is_scalar( $bene ) && '' !== trim( (string) $bene ) ) {
+
+			$cats_bene = self::get_purchasable_cats( (string) $bene, $categories );
+
+			if ( ! empty( $cats_bene ) ) {
+
+				return $cats_bene;
+
+			}
+		}
+
+		return $cats;
+
+	}
+
+	/**
 	 * Tutti i prodotti dell'ordine devono essere della tipologia (cat) consentita dal buono Carte Cultura.
 	 *
-	 * @param  object $order the WC order.
-	 * @param  string $bene  il bene acquistabile con il buono.
+	 * @param  object $order  the WC order.
+	 * @param  string $ambito l'ambito acquistabile con il buono.
+	 * @param  string $bene   il bene restituito dal Ministero, usato se l'ambito non ha abbinamenti.
 	 *
 	 * @return bool
 	 */
-	public static function is_purchasable( $order, $bene ) {
+	public static function is_purchasable( $order, $ambito, $bene = '' ) {
 
 		$wccc_categories = get_option( 'wccc-categories' );
-		$cats            = self::get_purchasable_cats( $bene, $wccc_categories );
+		$cats            = self::get_voucher_cats( $ambito, $bene, $wccc_categories );
 		$items           = $order->get_items();
 		$output          = true;
 
@@ -238,11 +266,12 @@ class WCCC_Gateway extends WC_Payment_Gateway {
 
 			/*Prima verifica del buono*/
 			$response      = $soap_client->check();
-			$bene          = $response->checkResp->ambito; // Il bene acquistabile con il buono inserito.
+			$ambito        = $response->checkResp->ambito; // L'ambito acquistabile con il buono inserito.
+			$bene          = isset( $response->checkResp->bene ) ? $response->checkResp->bene : '';
 			$importo_buono = floatval( $response->checkResp->importo ); // L'importo del buono inserito.
 
 			/*Verifica se i prodotti dell'ordine sono compatibili con i beni acquistabili con il buono*/
-			$purchasable = self::is_purchasable( $order, $bene );
+			$purchasable = self::is_purchasable( $order, $ambito, $bene );
 
 			if ( ! $purchasable ) {
 
